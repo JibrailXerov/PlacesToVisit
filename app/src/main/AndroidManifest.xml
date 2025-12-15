@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.placestovisit"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Разрешения -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Геолокация — раскомментируй и добавь runtime request, если будешь использовать -->
+    <!-- <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> -->
+    <!-- <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /> -->
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PlacesToVisit">
+
+        <!-- Launcher activity -->
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Остальные активности -->
+        <activity android:name=".ui.ListtActivity" android:exported="false" />
+        <activity android:name=".ui.AddNewPlaceActivity" android:exported="false" />
+        <activity android:name=".ui.ChoseMapActivity" android:exported="false" />
+        <activity android:name=".ui.ChangePlaceActivity" android:exported="false" />
+        <activity android:name=".ui.ViewPlaceActivity" android:exported="false" />
+
+        <!-- Доп. мета-данные для Yandex MapKit (удобно держать здесь) -->
+        <meta-data
+            android:name="com.yandex.mapkit.ApiKey"
+            android:value="526514c0-02ba-4054-920d-852b255ab462" />
+
+    </application>
+
+</manifest>
